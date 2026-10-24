@@ -1,7 +1,7 @@
 {
   "name": "ufoz-tools",
-  "version": "0.3.0",
-  "description": "One-shot setup wizard that installs a chosen set of Claude Code tools (caveman, ponytail, headroom, graphify, react-doctor, anvilCV, Supabase MCP) into the current project.",
+  "version": "0.4.0",
+  "description": "One-shot setup wizard that installs a chosen set of Claude Code tools (harness, caveman, ponytail, graphify, react-doctor, Supabase MCP, frontend skills, portal) into the current project.",
   "type": "module",
   "bin": {
     "ufoz-tools": "index.js"
@@ -10,7 +10,8 @@
     "index.js",
     "handlers",
     "lib",
-    "skills"
+    "skills",
+    "assets"
   ],
   "engines": {
     "node": ">=18"

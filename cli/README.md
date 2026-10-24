@@ -15,29 +15,24 @@ Node ≥18.
 
 ## What it installs
 
-The wizard groups tools into three sections — **Core** installs machine-wide,
-everything else is per-project.
+Everything installs **per-project** — nothing is machine-wide.
 
-**Core** (global install)
-
-| Choice | What it does |
-|--------|--------------|
-| Headroom | `pip install --user headroom-ai` (Python ≥3.10) installs the CLI **globally**; `headroom init claude` wires hooks into **this project** only |
-
-**Features** (per-project)
+**Features**
 
 | Choice | What it does |
 |--------|--------------|
+| Harness | copies the plan/execute kit (`.harness/`, `.claude/`, `.pi/`, `.opencode/`, `CLAUDE.md`, `AGENTS.md`) — Claude plans, a cheap executor codes, a Python runner checks each task. Existing files are kept |
 | Caveman | runs `npx github:JuliusBrussee/caveman -- --only claude` |
 | Karpathy CLAUDE.md | writes an opinionated `CLAUDE.md` (appends, never clobbers) |
 | Supabase MCP | writes a Supabase server block to `.mcp.json` (token gitignored) |
 | Ponytail | runs `claude plugin install ponytail@ponytail` (project scope) |
 
-**Addons** (per-project skills)
+**Addons**
 
 | Choice | What it does |
 |--------|--------------|
-| anvilCV | copies the AnvilCV extractor skill into `.claude/skills/` |
+| Frontend skills | copies 11 animation/UI-design skills into `.claude/skills/` |
+| Portal | creates `.venv`, installs the bundled `portal` package, adds the `portal-deployer` agent to `.claude/agents/` (Python ≥3.11 + Docker; put `CLOUDFLARE_API_TOKEN` in `.env`) |
 | Graphify | `uv\|pipx\|pip install graphifyy` + `graphify install --project` |
 | React-Doctor | runs `npx react-doctor@latest install` |
 
@@ -45,7 +40,7 @@ everything else is per-project.
 
 All writes are non-destructive and the wizard is idempotent (safe to re-run).
 If a required runtime (npm/npx/uv/pipx/pip, the `claude` CLI for Ponytail, or
-Python ≥3.10 for Headroom) for a selected tool is missing, it aborts **before**
+Python ≥3.11 + Docker for Portal) for a selected tool is missing, it aborts **before**
 making any changes and tells you what to install.
 
 > Run the wizard in a plain terminal, not inside a Claude Code session — Ponytail
@@ -53,5 +48,5 @@ making any changes and tells you what to install.
 
 ## More
 
-Part of [agent-toolbox](https://github.com/UfozDelta/agent-toolbox) — see the
+Part of [ufoz-toolbox](https://github.com/UfozDelta/agent-toolbox) — see the
 repo for full docs and the `ufoz` Claude Code plugin.

@@ -13,7 +13,7 @@ export function run(cmd, args = [], opts = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, {
       stdio: ['ignore', 'inherit', 'inherit'],
-      // npx/headroom/graphify are .cmd shims on Windows -> shell needed.
+      // npx/graphify are .cmd shims on Windows -> shell needed.
       shell: process.platform === 'win32',
       ...opts,
     });

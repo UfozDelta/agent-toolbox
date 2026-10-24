@@ -1,70 +1,50 @@
-# agent-toolbox
+<div align="center">
 
-Personal Claude Code skills, installable by anyone. Ships as a Claude Code
-plugin under the `ufoz` namespace — each skill runs inside your own Claude Code
-session (no npm install, no API key, no server; your code never leaves your
-machine).
+<img src="docs/hero.svg" alt="ufoz-toolbox: run npx ufoz-tools, pick the tools you want, and they are set up inside your project." width="100%">
 
-## Install
+</div>
+
+My personal Claude Code toolkit. Run one command in a project, pick what you
+want, done. Everything installs into that project — nothing is machine-wide.
+
+## Quick start
+
+    npx ufoz-tools
+
+It asks yes/no for each tool, then installs only what you picked. Safe to
+re-run; it never overwrites your files.
+
+> Run it in a normal terminal, not inside a Claude Code session.
+
+## What you can pick
+
+| Tool | What you get |
+|------|--------------|
+| Harness | Claude plans, a cheap model writes the code, a script checks it |
+| Caveman | Shorter, cheaper agent replies |
+| Karpathy CLAUDE.md | Sensible coding rules for the agent |
+| Supabase MCP | Supabase connected to Claude |
+| Ponytail | Keeps the agent's code minimal |
+| Frontend skills | 11 animation and UI-design skills |
+| Portal | Deploy a Docker project to your own subdomain |
+| Graphify | A knowledge graph of your codebase |
+| React-Doctor | React audit skill |
+
+Portal needs Python 3.11+ and Docker. If something's missing, the wizard tells
+you before changing anything.
+
+## Or use it as a plugin
+
+Just want the frontend skills and the deploy agent, no wizard?
 
     /plugin marketplace add UfozDelta/agent-toolbox
     /plugin install ufoz@ufoz
 
-## Skills
+You get `/ufoz:animate`, `/ufoz:prototype` and friends, plus the
+`portal-deployer` agent (it needs Portal installed — the wizard does that).
 
-| Skill | Invoke | What it does |
-|-------|--------|--------------|
-| AnvilCV extractor | `/ufoz:anvilcv-extract` | Explores a codebase and emits a context doc for AnvilCV resume-bullet generation. |
+## Hacking on it
 
-## One-shot setup wizard (`ufoz-tools`)
-
-Bootstraps a Claude Code project with a chosen set of community tools in one
-run — instead of installing each by hand. Run it in the project you want set up:
-
-    npx ufoz-tools
-
-It asks Yes/No per tool, then delegates to each tool's own official installer
-(it orchestrates, it does not reimplement). The wizard groups tools into three
-sections — **Core** installs machine-wide, everything else is per-project:
-
-**Core** (global install)
-
-| Choice | What it does |
-|--------|--------------|
-| Headroom | `pip install --user headroom-ai` (Python ≥3.10) installs the CLI **globally**; `headroom init claude` wires hooks into **this project** only |
-
-**Features** (per-project)
-
-| Choice | What it does |
-|--------|--------------|
-| Caveman | runs `npx github:JuliusBrussee/caveman -- --only claude` |
-| Karpathy CLAUDE.md | writes an opinionated `CLAUDE.md` (appends, never clobbers) |
-| Supabase MCP | writes a Supabase server block to `.mcp.json` (token gitignored) |
-| Ponytail | runs `claude plugin install ponytail@ponytail` (project scope) |
-
-**Addons** (per-project skills)
-
-| Choice | What it does |
-|--------|--------------|
-| anvilCV | copies this repo's skill into `.claude/skills/` |
-| Graphify | `uv\|pipx\|pip install graphifyy` + `graphify install --project` |
-| React-Doctor | runs `npx react-doctor@latest install` |
-
-All writes are non-destructive and the wizard is idempotent (safe to re-run).
-If a required runtime (npm/npx/uv/pipx/pip, the `claude` CLI for Ponytail, or
-Python ≥3.10 for Headroom) for a selected tool is missing, it aborts **before**
-making any changes and tells you what to install.
-
-Run the wizard in a plain terminal, not inside a Claude Code session — Ponytail
-installs via the `claude` CLI, which can't be nested.
-
-## Local development
-
-    claude --plugin-dir ./   # from inside the cloned repo
-
-Then run a skill, e.g. `/ufoz:anvilcv-extract`, to confirm it loads.
-
-For the wizard:
-
+    claude --plugin-dir ./      # try the plugin locally
     cd cli && npm install
-    node index.js            # run against the current directory
+    node index.js               # try the wizard

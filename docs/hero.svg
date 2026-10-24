@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-label="ufoz-toolbox: run npx ufoz-tools, pick the tools you want, and they are set up inside your project.">
+  <style>
+    svg{--bg:#f5f6f4;--panel:#ffffff;--ink:#1c2321;--muted:#5d6864;--line:#dde2df;--accent:#1f6f5c;--accent-bg:#e3f0ec;--grid:#e6eae7;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+    @media (prefers-color-scheme: dark){svg{--bg:#131816;--panel:#1b2220;--ink:#e4e9e6;--muted:#9aa6a1;--line:#2c3531;--accent:#5cc0a3;--accent-bg:#1b2d28;--grid:#1c2320}}
+    .bg{fill:var(--bg)}
+    .grid{stroke:var(--grid);stroke-width:1}
+    .title{fill:var(--ink);font-size:46px;font-weight:700;letter-spacing:-1px}
+    .title tspan{fill:var(--accent)}
+    .tag{fill:var(--muted);font-size:17px}
+    .mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+    .box rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+    .box.hot rect{fill:var(--accent-bg);stroke:var(--accent);stroke-width:2}
+    .box text{fill:var(--ink);font-size:15px;font-weight:600;text-anchor:middle}
+    .box text.s{fill:var(--muted);font-size:12px;font-weight:400}
+    .wire{stroke:var(--muted);stroke-width:1.5;fill:none;stroke-dasharray:4 5;animation:flow 1.2s linear infinite}
+    .head{fill:var(--muted)}
+    @keyframes flow{to{stroke-dashoffset:-18}}
+    @media (prefers-reduced-motion: reduce){.wire{animation:none}}
+  </style>
+  <rect class="bg" width="960" height="300" rx="14"/>
+  <g>
+    <path class="grid" d="M0 60H960M0 120H960M0 180H960M0 240H960M120 0V300M240 0V300M360 0V300M480 0V300M600 0V300M720 0V300M840 0V300" opacity=".5"/>
+  </g>
+  <text class="title" x="40" y="72">ufoz-<tspan>toolbox</tspan></text>
+  <text class="tag" x="40" y="102">One command sets up Claude Code, your way.</text>
+
+  <g class="box hot">
+    <rect x="40" y="150" width="210" height="90" rx="10"/>
+    <text class="mono" x="145" y="192">npx ufoz-tools</text>
+    <text class="s" x="145" y="216">run it in your project</text>
+  </g>
+
+  <path class="wire" d="M250 195H335"/>
+  <path class="head" d="M335 189L347 195L335 201Z"/>
+
+  <g class="box">
+    <rect x="350" y="150" width="260" height="90" rx="10"/>
+    <text x="480" y="184">Pick what you want</text>
+    <text class="s" x="480" y="206">Harness · Caveman · Portal</text>
+    <text class="s" x="480" y="224">Frontend skills · and more</text>
+  </g>
+
+  <path class="wire" d="M610 195H695"/>
+  <path class="head" d="M695 189L707 195L695 201Z"/>
+
+  <g class="box hot">
+    <rect x="710" y="150" width="210" height="90" rx="10"/>
+    <text x="815" y="192">Your project</text>
+    <text class="s mono" x="815" y="216">.claude/ · .harness/ · .venv</text>
+  </g>
+</svg>

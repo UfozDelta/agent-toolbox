@@ -5,7 +5,7 @@
     {
       "name": "ufoz",
       "source": "./",
-      "description": "Personal toolkit of Claude Code skills (AnvilCV extractor + more)."
+      "description": "Personal toolkit of Claude Code skills and agents (frontend design, portal deploy)."
     }
   ]
 }

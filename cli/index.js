@@ -5,7 +5,6 @@ import {
   confirm,
   multiselect,
   text,
-  note,
   isCancel,
   cancel,
   group,
@@ -14,23 +13,25 @@ import {
 import { log } from './lib/log.js';
 import { preflight } from './lib/runtimes.js';
 
-import * as headroom from './handlers/headroom.js';
 import * as caveman from './handlers/caveman.js';
 import * as karpathy from './handlers/karpathy.js';
 import * as supabase from './handlers/supabase.js';
 import * as ponytail from './handlers/ponytail.js';
-import * as anvilcv from './handlers/anvilcv.js';
+import * as harness from './handlers/harness.js';
+import * as frontendSkills from './handlers/frontendSkills.js';
+import * as portal from './handlers/portal.js';
 import * as graphify from './handlers/graphify.js';
 import * as reactDoctor from './handlers/reactDoctor.js';
 
 // Ordered: features first (config/installers), addons last (skills).
 const HANDLERS = [
-  headroom,
+  harness,
   caveman,
   karpathy,
   supabase,
   ponytail,
-  anvilcv,
+  frontendSkills,
+  portal,
   graphify,
   reactDoctor,
 ];
@@ -48,24 +49,11 @@ async function main() {
   intro('ufoz-tools — Claude Code setup');
   log.dim(`Target project: ${cwd}`);
 
-  // --- 1. Core --------------------------------------------------------------
-  note(
-    'Installs the headroom CLI GLOBALLY (pip --user, shared across projects);\n' +
-      'hooks wire into THIS project only.',
-    'Core',
-  );
-  const core = {
-    headroom: bail(
-      await confirm({
-        message: 'Headroom (global CLI + project hooks)?',
-        initialValue: false,
-      }),
-    ),
-  };
-
-  // --- 2. Feature toggles ---------------------------------------------------
+  // --- 1. Feature toggles ---------------------------------------------------
   const features = await group(
     {
+      harness: () =>
+        confirm({ message: 'Harness (plan/execute: Claude plans, cheap executor codes)?', initialValue: false }),
       caveman: () =>
         confirm({ message: 'Caveman (compressed agent comms)?', initialValue: false }),
       karpathy: () =>
@@ -78,13 +66,14 @@ async function main() {
     { onCancel: () => bail(Symbol.for('cancel')) },
   );
 
-  // --- 3. Addons (multiselect) ---------------------------------------------
+  // --- 2. Addons (multiselect) ---------------------------------------------
   const addons = bail(
     await multiselect({
       message: 'Addons (space to toggle, enter to confirm):',
       required: false,
       options: [
-        { value: 'anvilcv', label: 'anvilCV', hint: 'resume-bullet context extractor' },
+        { value: 'frontendSkills', label: 'Frontend skills', hint: 'animation + UI design skills' },
+        { value: 'portal', label: 'Portal', hint: 'deploy to a subdomain via Cloudflare Tunnel' },
         { value: 'graphify', label: 'Graphify', hint: 'codebase knowledge graph' },
         { value: 'reactDoctor', label: 'React-Doctor', hint: 'React lint/audit skill' },
       ],
@@ -93,9 +82,9 @@ async function main() {
 
   // Flatten into one selection map keyed by handler.meta.key.
   const selection = {
-    ...core,
     ...features,
-    anvilcv: addons.includes('anvilcv'),
+    frontendSkills: addons.includes('frontendSkills'),
+    portal: addons.includes('portal'),
     graphify: addons.includes('graphify'),
     reactDoctor: addons.includes('reactDoctor'),
   };
@@ -106,7 +95,7 @@ async function main() {
     return;
   }
 
-  // --- 4. Conditional follow-up prompts ------------------------------------
+  // --- 3. Conditional follow-up prompts ------------------------------------
   const answers = {};
   if (selection.supabase) {
     answers.supabase = {
@@ -127,7 +116,7 @@ async function main() {
     };
   }
 
-  // --- 5. Pre-flight: hard-fail on any missing runtime ---------------------
+  // --- 4. Pre-flight: hard-fail on any missing runtime ---------------------
   const missing = preflight(selection);
   if (missing.length) {
     log.error('Missing required runtime(s) — aborting before any changes:');
@@ -139,7 +128,7 @@ async function main() {
     process.exit(1);
   }
 
-  // --- 6. Dispatch ----------------------------------------------------------
+  // --- 5. Dispatch ----------------------------------------------------------
   const results = [];
   for (const h of chosen) {
     log.step(`Installing ${h.meta.label}…`);
@@ -153,7 +142,7 @@ async function main() {
     }
   }
 
-  // --- 7. Summary -----------------------------------------------------------
+  // --- 6. Summary -----------------------------------------------------------
   log.plain('');
   log.plain('Summary:');
   for (const r of results) {

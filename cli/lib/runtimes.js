@@ -40,9 +40,7 @@ export function pythonInstaller() {
 
 // Find a CPython interpreter >= minMinor (3.x) that also has pip. Returns the
 // interpreter command ('python' | 'python3' | 'py') or null. Cached.
-// Needed by headroom: its abi3 wheel requires cp310+, and we must install via
-// that interpreter's `pip` (NOT pipx, which may pick a Python with no matching
-// wheel and trigger a doomed Rust/maturin source build).
+// Needed by portal (venv + pip install). Cache ignores minMinor: one caller.
 let _pyCache;
 export function pythonAtLeast(minMinor = 10) {
   if (_pyCache !== undefined) return _pyCache;
@@ -96,15 +94,19 @@ export function preflight(selection) {
     });
   }
 
-  // Headroom: needs CPython >= 3.10 WITH pip specifically — its only prebuilt
-  // wheels are cp310-abi3 (+ mac/linux). Installing via pipx can land on a
-  // Python with no matching wheel -> Rust/maturin source build -> failure. So
-  // we require a real python>=3.10+pip and install through it.
-  if (selection.headroom && !pythonAtLeast(10)) {
+  // Portal: venv + pip install through a real python>=3.11, and docker to deploy.
+  if (selection.portal && !pythonAtLeast(11)) {
     missing.push({
-      need: 'python ≥3.10 with pip',
-      why: 'headroom install (`headroom-ai` CLI, abi3 wheel needs cp310+)',
-      fix: 'install Python 3.10+ from https://python.org (ensure pip is included)',
+      need: 'python ≥3.11 with pip',
+      why: 'portal install (per-project .venv)',
+      fix: 'install Python 3.11+ from https://python.org (ensure pip is included)',
+    });
+  }
+  if (selection.portal && !has('docker')) {
+    missing.push({
+      need: 'docker',
+      why: 'portal deploys dockerized projects',
+      fix: 'install Docker: https://docs.docker.com/get-docker',
     });
   }
 

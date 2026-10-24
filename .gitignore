@@ -16,3 +16,8 @@ cli/package-lock.json
 
 # npm pack output
 *.tgz
+
+# pip build output from testing the bundled portal package
+cli/assets/portal/build/
+cli/assets/portal/src/*.egg-info/
+__pycache__/
